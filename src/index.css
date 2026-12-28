@@ -1,0 +1,349 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500;600&display=swap');
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  font-family: 'Inter', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  background-color: #0b0e14;
+  color: #f4f1ea;
+  line-height: 1.4;
+  overscroll-behavior: none;
+}
+
+body {
+  background-image:
+    radial-gradient(circle at 50% 35%, rgba(212, 182, 126, 0.14), transparent 55%),
+    linear-gradient(180deg, #0d1118 0%, #090b10 100%);
+}
+
+a {
+  color: #e6c88a;
+  text-decoration: none;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+/* --- XR Blocks Entry Launcher --- */
+#XRButtonWrapper {
+  position: absolute;
+  inset: 0;
+  z-index: 30;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 1.25rem;
+  text-align: center;
+  padding: 1.5rem;
+  pointer-events: none;
+}
+
+#XRButtonWrapper > * {
+  pointer-events: auto;
+}
+
+#XRButtonWrapper h1 {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-weight: 600;
+  font-size: clamp(2.5rem, 5vw, 3.85rem);
+  margin: 0;
+  color: #f7f2e7;
+  letter-spacing: 0.04em;
+  text-shadow: 0 4px 28px rgba(0, 0, 0, 0.55);
+}
+
+#XRButtonWrapper p {
+  max-width: 34rem;
+  margin: 0;
+  font-size: 0.98rem;
+  color: #cbd1dc;
+  line-height: 1.55;
+}
+
+.XRButton {
+  background: linear-gradient(135deg, #e7cfa0 0%, #caa463 100%);
+  color: #101218;
+  border: 1px solid rgba(255, 244, 214, 0.45);
+  cursor: pointer;
+  text-transform: none;
+  border-radius: 9999px;
+  font-family: 'Inter', sans-serif;
+  font-weight: 600;
+  font-size: 1rem;
+  letter-spacing: 0.02em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 15px 34px;
+  min-width: 240px;
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.42);
+}
+
+.XRButton:hover {
+  transform: translateY(-1px) scale(1.02);
+  box-shadow: 0 16px 38px rgba(212, 182, 126, 0.25);
+}
+
+.XRButton:active {
+  transform: scale(0.98);
+}
+
+#XRButtonWrapper button:not(.XRButton) {
+  background: rgba(255, 255, 255, 0.07);
+  color: #f0e6d2;
+  border: 1px solid rgba(230, 200, 138, 0.35);
+  border-radius: 9999px;
+  padding: 10px 24px;
+  font-size: 0.88rem;
+  font-weight: 500;
+  text-transform: none;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+#XRButtonWrapper button:not(.XRButton):hover {
+  background: rgba(230, 200, 138, 0.16);
+  border-color: rgba(230, 200, 138, 0.7);
+}
+
+/* --- Meridian Museum Minimal HUD Overlay (Zero Viewport Occlusion, No backdrop-filter) --- */
+.museum-hud {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  pointer-events: none;
+}
+
+.museum-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding: 16px 20px;
+}
+
+.museum-badge {
+  pointer-events: auto;
+  background: rgba(14, 17, 23, 0.92);
+  border: 1px solid rgba(212, 182, 126, 0.26);
+  border-radius: 10px;
+  padding: 10px 14px;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.38);
+}
+
+.museum-eyebrow {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #dfbe80;
+}
+
+.museum-title {
+  margin: 2px 0 0;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: 0.015em;
+  color: #f6f2e9;
+}
+
+.museum-scale-line {
+  margin-top: 3px;
+  font-size: 12px;
+  color: #c8cfd9;
+  font-variant-numeric: tabular-nums;
+}
+
+.museum-bottom-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 0 12px 16px;
+  pointer-events: none;
+}
+
+.museum-collapse-btn {
+  pointer-events: auto;
+  background: rgba(14, 17, 23, 0.94);
+  color: #e4ded3;
+  border: 1px solid rgba(212, 182, 126, 0.28);
+  border-radius: 6px;
+  padding: 4px 12px;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  transition: border-color 0.15s ease, color 0.15s ease;
+}
+
+.museum-collapse-btn:hover {
+  border-color: rgba(230, 200, 138, 0.68);
+  color: #f3d89f;
+}
+
+.museum-dock {
+  pointer-events: auto;
+  width: 100%;
+  max-width: 900px;
+  background: rgba(14, 17, 23, 0.95);
+  border: 1px solid rgba(212, 182, 126, 0.24);
+  border-radius: 12px;
+  padding: 10px 12px;
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.48);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.museum-dock-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.museum-dock-row--secondary {
+  border-top: 1px solid rgba(255, 255, 255, 0.09);
+  padding-top: 8px;
+}
+
+.museum-segmented {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 8px;
+  padding: 2px;
+}
+
+.museum-wing-btn {
+  border: none;
+  background: transparent;
+  color: #c8cfd9;
+  font-size: 12px;
+  font-weight: 500;
+  padding: 5px 12px;
+  border-radius: 6px;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.museum-wing-btn:hover {
+  color: #ffffff;
+}
+
+.museum-wing-btn.is-active {
+  background: #dec084;
+  color: #101218;
+  font-weight: 600;
+}
+
+.museum-btn-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+}
+
+.museum-chip {
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.05);
+  color: #d6dce6;
+  font-size: 11.5px;
+  font-weight: 500;
+  padding: 5px 10px;
+  border-radius: 6px;
+  transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease;
+}
+
+.museum-chip:hover {
+  border-color: rgba(255, 255, 255, 0.34);
+  color: #ffffff;
+}
+
+.museum-chip.is-active {
+  border-color: rgba(230, 200, 138, 0.78);
+  background: rgba(230, 200, 138, 0.18);
+  color: #f8e5b8;
+}
+
+.museum-chip--sm {
+  font-size: 11px;
+  padding: 4px 9px;
+}
+
+.museum-slider-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11.5px;
+  color: #d2d7e0;
+  font-variant-numeric: tabular-nums;
+}
+
+.museum-slider {
+  width: 96px;
+  height: 4px;
+  accent-color: #dec084;
+  cursor: pointer;
+}
+
+.museum-select {
+  background: #171c26;
+  color: #e6e9ef;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 6px;
+  padding: 4px 8px;
+  font-size: 11px;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.museum-select:focus {
+  outline: 1px solid #dec084;
+  border-color: #dec084;
+}
+
+@media (max-width: 640px) {
+  .museum-top {
+    padding: 10px 12px;
+  }
+
+  .museum-badge {
+    padding: 8px 11px;
+  }
+
+  .museum-title {
+    font-size: 18px;
+  }
+
+  .museum-bottom-wrap {
+    padding: 0 8px 10px;
+  }
+
+  .museum-dock {
+    padding: 8px 9px;
+  }
+
+  .museum-slider {
+    width: 78px;
+  }
+}

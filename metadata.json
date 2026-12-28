@@ -1,0 +1,6 @@
+{
+  "name": "Meridian Spatial Museum",
+  "description": "An interactive spatial WebXR museum gallery for inspecting scale-accurate 3D architectural landmarks and planetary models in your space.",
+  "requestFramePermissions": [],
+  "majorCapabilities": []
+}
